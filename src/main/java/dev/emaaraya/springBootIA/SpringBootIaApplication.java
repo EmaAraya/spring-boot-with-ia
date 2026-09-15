@@ -7,7 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringBootIaApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringBootIaApplication.class, args);
+
+		 SpringApplication.run(SpringBootIaApplication.class, args);
 	}
 
 }
