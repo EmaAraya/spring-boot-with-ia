@@ -1,0 +1,39 @@
+package dev.emaaraya.springBootIA.api.controllers;
+
+import dev.emaaraya.springBootIA.api.requests.CreateAppointmentRequest;
+import dev.emaaraya.springBootIA.api.responses.AppointmentResponse;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.net.URI;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+@RestController
+@RequestMapping("/appointments")
+public class AppointmentController {
+
+    private final Map<UUID, AppointmentResponse> store = new ConcurrentHashMap<>();
+
+    @PostMapping
+    public ResponseEntity<AppointmentResponse> schedule(
+            @Valid @RequestBody CreateAppointmentRequest request
+    ) {
+        UUID id = UUID.randomUUID();
+        AppointmentResponse appointment = new AppointmentResponse(
+                id,
+                request.patientId(),
+                request.dateTime(),
+                request.reason()
+        );
+        store.put(id, appointment);
+        return ResponseEntity
+                .created(URI.create("/appointments/" + id))
+                .body(appointment);
+    }
+}
