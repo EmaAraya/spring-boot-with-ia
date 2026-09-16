@@ -2,31 +2,34 @@ package dev.emaaraya.springBootIA.persistence.model;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 @Entity
 @Table(name = "appointments")
 public class AppointmentEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private String id;
-    private String patientId;
-    private String dateTime;
+    private UUID id;
+    private UUID patientId;
+    private LocalDateTime dateTime;
     private String reason;
 
     public AppointmentEntity() {
     }
 
-    public AppointmentEntity(String patientId, String dateTime, String reason) {
+    public AppointmentEntity(UUID patientId, LocalDateTime dateTime, String reason) {
         this.patientId = patientId;
         this.dateTime = dateTime;
         this.reason = reason;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public String getPatientId() {
+    public UUID getPatientId() {
         return patientId;
     }
 
@@ -34,7 +37,7 @@ public class AppointmentEntity {
         return reason;
     }
 
-    public String getDateTime() {
+    public LocalDateTime getDateTime() {
         return dateTime;
     }
 }
