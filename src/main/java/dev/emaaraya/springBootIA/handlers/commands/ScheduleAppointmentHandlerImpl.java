@@ -3,6 +3,7 @@ package dev.emaaraya.springBootIA.handlers.commands;
 import dev.emaaraya.springBootIA.api.responses.AppointmentResponse;
 import dev.emaaraya.springBootIA.handlers.commands.ScheduleAppointmentHandler;
 import dev.emaaraya.springBootIA.handlers.AppointmentInMemoryStore;
+import dev.emaaraya.springBootIA.providers.NotificationProvider;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -12,9 +13,11 @@ import java.util.UUID;
 public class ScheduleAppointmentHandlerImpl implements ScheduleAppointmentHandler {
 
     private final AppointmentInMemoryStore store;
+    private final NotificationProvider notificationProvider;
 
-    public ScheduleAppointmentHandlerImpl(AppointmentInMemoryStore store) {
+    public ScheduleAppointmentHandlerImpl(AppointmentInMemoryStore store, NotificationProvider notificationProvider) {
         this.store = store;
+        this.notificationProvider = notificationProvider;
     }
 
     @Override
@@ -32,7 +35,8 @@ public class ScheduleAppointmentHandlerImpl implements ScheduleAppointmentHandle
                 command.dateTime(),
                 command.reason()
         ));
-
+        notificationProvider.notifySchedule(new NotificationProvider.Confirmation(id, command.patientId(), command.dateTime())
+        );
         return new Result.Scheduled(
                 id,
                 command.patientId(),
